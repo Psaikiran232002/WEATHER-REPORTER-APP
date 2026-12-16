@@ -1,0 +1,13 @@
+{
+  "name": "Offline Weather",
+  "short_name": "Weather",
+  "description": "A weather app that keeps working without a connection.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14313b",
+  "theme_color": "#14313b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

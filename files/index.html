@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14313b">
+  <meta name="description" content="A weather app that keeps working without a connection.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Offline Weather</title>
+</head>
+<body>
+  <header class="top">
+    <h1>Offline Weather</h1>
+    <p id="status-banner" class="banner" role="status" aria-live="polite" data-tone="neutral">
+      Pick a place to see the forecast.
+    </p>
+  </header>
+
+  <section class="controls" aria-label="Choose a location">
+    <button id="locate-btn" class="btn primary" type="button">Use my location</button>
+
+    <form id="search-form" class="search" role="search" autocomplete="off">
+      <label for="city-input" class="sr-only">Search for a city</label>
+      <input id="city-input" type="search" placeholder="Search for a city" aria-controls="search-results" aria-describedby="search-note">
+      <button class="btn" type="submit">Search</button>
+    </form>
+    <p id="search-note" class="note" hidden></p>
+    <ul id="search-results" class="results" hidden></ul>
+
+    <div id="favorites-wrap" hidden>
+      <h2 class="small-title">Saved cities</h2>
+      <ul id="favorites" class="chips"></ul>
+    </div>
+  </section>
+
+  <main id="weather" data-state="idle" aria-busy="false">
+    <!-- idle -->
+    <div class="panel panel-idle">
+      <p class="big-msg">Nothing loaded yet.</p>
+      <p>Use your location or search for a city. Every forecast you load is saved on this device, so you can read it again without a connection.</p>
+    </div>
+
+    <!-- loading -->
+    <div class="panel panel-loading" aria-hidden="true">
+      <div class="skeleton sk-hero"></div>
+      <div class="skeleton sk-row"></div>
+      <div class="skeleton sk-row"></div>
+      <div class="skeleton sk-row"></div>
+    </div>
+
+    <!-- error -->
+    <div class="panel panel-error" role="alert">
+      <p class="big-msg">Couldn’t load the forecast.</p>
+      <p id="error-detail"></p>
+      <button id="retry-btn" class="btn" type="button">Try again</button>
+    </div>
+
+    <!-- ready -->
+    <div class="panel panel-ready">
+      <article class="now">
+        <div class="now-head">
+          <h2 id="city-name">City</h2>
+          <button id="save-btn" class="btn small" type="button" aria-pressed="false">Save city</button>
+        </div>
+        <div class="now-main">
+          <span id="now-icon" class="icon-lg" aria-hidden="true"></span>
+          <p class="temp"><span id="current-temp">--</span><span class="unit">°C</span></p>
+        </div>
+        <p id="condition" class="condition"></p>
+        <dl class="facts">
+          <div><dt>Humidity</dt><dd id="humidity">--</dd></div>
+          <div><dt>Wind</dt><dd id="wind-speed">--</dd></div>
+        </dl>
+      </article>
+
+      <section aria-labelledby="week-title">
+        <h2 id="week-title" class="small-title">This week</h2>
+        <ol id="forecast" class="week"></ol>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
