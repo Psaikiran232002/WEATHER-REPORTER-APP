@@ -84,3 +84,5 @@ When you change any file, rename `weather-shell-v1` to `weather-shell-v2` in `sw
 ## Credits
 
 Weather data by [Open-Meteo](https://open-meteo.com/) (free for non-commercial use).
+## LIVE LINK 
+https://monumental-druid-81ffdb.netlify.app/
